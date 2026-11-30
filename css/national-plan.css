@@ -11,6 +11,237 @@
 .national-toolbar a { color: var(--blue); font-size: .875rem; text-decoration: none; }
 .national-toolbar a:hover { text-decoration: underline; }
 .national-toolbar a:last-child { margin-inline-start: auto; }
+.national-plan-page .report-header { justify-content: flex-start; }
+.national-plan-page .header-title { min-width: 0; }
+.national-plan-page .mobile-menu {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-inline-end: 14px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.national-plan-page .mobile-menu:hover { background: var(--blue-soft); }
+.national-plan-page .sidebar-mask { pointer-events: none; }
+.national-plan-page.menu-open .sidebar-mask { pointer-events: auto; }
+.national-plan-page .indicator-link { font-size: .95rem; line-height: 1.65; }
+.national-plan-page .report-hero h1 { font-size: clamp(1.4rem, 2.3vw, 2.2rem); line-height: 1.5; }
+.national-plan-page .report-hero p { font-size: .95rem; }
+.national-plan-page .national-toolbar[hidden] { display: none; }
+.national-plan-page .national-toolbar .excel-export { margin-inline-start: auto; }
+@media (min-width: 791px) {
+  .national-menu-collapsed .report-sidebar { visibility: hidden; }
+  .national-menu-collapsed .report-main { margin-inline-start: 0; }
+}
+.national-plan-page .report-hero {
+  min-height: 0;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  gap: 20px;
+  align-items: center;
+}
+.national-plan-page .report-hero > div > p:first-child { display: none; }
+.national-plan-page .report-hero h1 { font-size: clamp(1.4rem, 2vw, 1.85rem); margin: 0; }
+.national-plan-page .year-select { flex: none; }
+.national-assessment {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.national-assessment-header { padding: 24px 24px 0; }
+.national-assessment-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.national-assessment h2 { margin: 0; color: var(--navy); font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.5; }
+.national-plan-page .excel-export { min-height: 42px; padding-inline: 15px; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.national-assessment-legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.national-status-card {
+  --status-color: var(--muted);
+  --status-bg: var(--page);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 110px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--status-bg);
+  color: var(--status-color);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.national-status-card.met { --status-color: var(--green); --status-bg: var(--green-soft); }
+.national-status-card.risk { --status-color: var(--amber); --status-bg: var(--amber-soft); }
+.national-status-card.missed { --status-color: var(--red); --status-bg: color-mix(in srgb, var(--red) 8%, var(--surface)); }
+.national-status-card span { font-size: .925rem; font-weight: 600; line-height: 1.5; }
+.national-status-card strong { font-size: 1.9rem; line-height: 1.2; }
+.national-status-card:is(:hover, [aria-pressed="true"]) { border-color: var(--status-color); box-shadow: inset 0 0 0 1px var(--status-color); }
+.national-criteria { color: var(--muted); font-size: .85rem; }
+.national-criteria summary { padding: 6px 0; width: fit-content; cursor: pointer; }
+.national-criteria ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px 0; margin: 0; list-style: none; }
+.national-criteria p { margin: 6px 0 0; }
+.national-filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+.national-filter-bar p { margin: 0; font-size: .9rem; color: var(--muted); }
+.national-filter-reset { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--blue); font: inherit; font-size: .85rem; cursor: pointer; }
+.national-assessment-scroll { max-height: 650px; overflow: auto; border-block: 1px solid var(--line); }
+.national-assessment table { width: 100%; min-width: 800px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 1rem; line-height: 1.65; }
+.national-assessment :is(th, td) { padding: 15px 14px; border-bottom: 1px solid var(--line); text-align: end; overflow-wrap: anywhere; }
+.national-assessment thead th { position: sticky; top: 0; z-index: 1; background: var(--blue-soft); color: var(--navy); font-size: .9rem; }
+.national-assessment thead th:nth-child(1) { width: 5%; white-space: nowrap; }
+.national-assessment thead th:nth-child(2) { width: 34%; }
+.national-assessment thead th:nth-child(3) { width: 15%; }
+.national-assessment thead th:nth-child(4) { width: 14%; }
+.national-assessment thead th:nth-child(5) { width: 14%; }
+.national-assessment tr > :is(:first-child, :nth-child(2)) { text-align: start; }
+.national-assessment tr > :last-child { text-align: center; }
+.national-assessment tbody th { font-weight: 500; }
+.national-assessment tbody td:first-child { color: var(--muted); font-size: .85rem; }
+.national-assessment tbody td strong { font-size: 1.1rem; color: var(--navy); }
+.national-assessment tbody td small { display: block; color: var(--muted); font-size: .8rem; }
+.national-assessment tbody tr:nth-child(even) { background: color-mix(in srgb, var(--page) 65%, var(--surface)); }
+.national-assessment tbody tr:is(:hover, :focus-within) { background: var(--blue-soft); }
+.national-assessment a { color: var(--ink); text-decoration: none; text-underline-offset: 4px; }
+.national-assessment a:is(:hover, :focus-visible) { color: var(--blue); text-decoration: underline; }
+.national-assessment-status { display: inline-block; padding: 5px 10px; border-radius: 7px; font-size: .85rem; font-weight: 600; line-height: 1.5; }
+.national-assessment-status.met { color: var(--green); background: var(--green-soft); }
+.national-assessment-status.risk { color: var(--amber); background: var(--amber-soft); }
+.national-assessment-status.missed { color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--surface)); }
+.national-assessment-status.pending { color: var(--muted); background: var(--page); }
+.national-assessment-note { margin: 0; padding: 14px 24px; color: var(--muted); font-size: .825rem; line-height: 1.6; }
+.national-assessment .national-empty { text-align: center; padding: 28px; color: var(--muted); }
+@media (max-width: 1000px) {
+  .national-assessment-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .national-assessment-header { padding: 16px 16px 0; }
+  .national-status-card { min-height: 100px; padding: 12px; }
+  .national-criteria ul { grid-template-columns: 1fr; }
+}
+
+.dashboard-viz.national-overview-charts {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.national-chart-panel {
+  --chart-height: clamp(245px, 24vw, 340px);
+  --actual-color: #7b38da;
+  --target-color: #e959a5;
+  --chart-heading: #6c30c7;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.national-chart-panel.count-chart {
+  --actual-color: #14a58f;
+  --target-color: #d48a16;
+  --chart-heading: #087e75;
+}
+.national-chart-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 66px;
+  padding: 12px 18px;
+  color: #fff;
+  background: var(--chart-heading);
+}
+.national-chart-panel h2 { margin: 0; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.5; }
+.national-chart-panel header span { padding: 5px 10px; border-radius: 999px; background: #ffffff24; }
+.national-chart-scroll { overflow-x: auto; padding: 26px 14px 0; }
+.national-chart-frame { display: grid; grid-template-columns: 42px minmax(0, 1fr); min-width: calc(42px + var(--groups) * 66px); }
+.national-chart-axis { position: relative; height: var(--chart-height); }
+.national-chart-axis span { position: absolute; inset-inline-end: 6px; color: var(--muted); font-size: .7rem; transform: translateY(-50%); }
+.national-chart-frame > ul {
+  display: grid;
+  grid-template-columns: repeat(var(--groups), minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.national-column-pair {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 3px;
+  height: var(--chart-height);
+  border-block: 1px solid var(--line);
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%);
+}
+.national-column-group:first-child .national-column-pair { border-inline-start: 1px solid var(--line); }
+.national-column {
+  position: relative;
+  width: min(34px, 44%);
+  height: 100%;
+  --column-color: var(--actual-color);
+}
+.national-column:nth-child(2) { --column-color: var(--target-color); }
+.national-column-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bar-height);
+  border-radius: 4px 4px 0 0;
+  background: var(--column-color);
+}
+.national-column-value, .national-column-missing {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: calc(var(--bar-height, 0%) + 3px);
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-size: .65rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.national-column-group > span {
+  display: block;
+  padding: 8px 3px 0;
+  color: var(--ink);
+  font-size: .78rem;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.national-chart-key {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+  color: var(--ink);
+  font-size: .85rem;
+}
+.national-chart-key li { display: flex; align-items: center; gap: 6px; }
+.national-chart-key li::before { width: 12px; height: 12px; border-radius: 3px; background: var(--actual-color); content: ""; }
+.national-chart-key li:nth-child(2)::before { background: var(--target-color); }
+.national-chart-empty { padding: 20px; margin: 0; color: var(--muted); }
+.national-overview-charts > .national-chart-empty { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+@media (max-width: 1220px) {
+  .dashboard-viz.national-overview-charts { grid-template-columns: minmax(0, 1fr); }
+}
 .national-group + .national-group { margin-top: 24px; }
 .national-group > h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .national-cards {
@@ -34,6 +265,54 @@
   text-decoration: none;
 }
 .national-card.count { --accent: var(--blue); --tint: var(--blue-soft); }
+.national-indicator-detail { display: grid; gap: 18px; }
+.national-verification-note {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--blue-soft);
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+.national-indicator-detail .national-metrics .national-card { --accent: var(--blue); --tint: var(--blue-soft); }
+.national-indicator-detail .national-metrics .national-card:nth-child(2) { --accent: var(--teal); --tint: var(--teal-soft); }
+.national-indicator-detail .national-metrics .national-card:nth-child(3) { --accent: var(--amber); --tint: var(--amber-soft); }
+.national-indicator-info, .national-indicator-history {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.national-indicator-info summary { padding: 16px 20px; color: var(--navy); font-weight: 600; cursor: pointer; }
+.national-indicator-info dl { margin: 0; padding: 0 20px 18px; }
+.national-indicator-info dl > div { display: grid; grid-template-columns: minmax(130px, 1fr) 3fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.national-indicator-info dt { color: var(--muted); }
+.national-indicator-info dd { margin: 0; color: var(--ink); line-height: 1.7; }
+.national-indicator-info a { color: var(--blue); }
+.national-indicator-history header { padding: 18px 20px; }
+.national-indicator-history h2 { margin: 0; color: var(--navy); font-size: 1.2rem; }
+.national-indicator-history header p { margin: 6px 0 0; color: var(--muted); font-size: .85rem; }
+.national-history-scroll { max-height: 550px; overflow: auto; }
+.national-indicator-history table { width: 100%; min-width: 650px; border-spacing: 0; font-size: 1rem; line-height: 1.6; }
+.national-indicator-history :is(th, td) { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: end; }
+.national-indicator-history tr > :first-child { text-align: start; }
+.national-indicator-history tr > :last-child { text-align: center; }
+.national-indicator-history thead th { position: sticky; top: 0; background: var(--blue-soft); color: var(--navy); font-size: .9rem; }
+.national-indicator-history .current-year { background: var(--blue-soft); }
+.national-indicator-history > details { padding: 12px 20px; }
+.indicator-history-chart { --actual-color: #205cd4; --target-color: #14a58f; --chart-heading: #245391; }
+.indicator-history-chart .national-column { width: min(56px, 40%); }
+.indicator-history-chart .national-column-value { font-size: .85rem; }
+.indicator-history-chart .national-chart-frame { min-width: 400px; grid-template-columns: 56px minmax(0, 1fr); }
+@media (max-width: 580px) {
+  .national-indicator-info dl > div { grid-template-columns: 1fr; gap: 4px; }
+}
 a.national-card:hover { border-color: var(--accent); background: var(--tint); }
 .national-icon {
   display: grid;

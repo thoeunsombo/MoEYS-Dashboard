@@ -16,24 +16,30 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
+    <script src="js/dashboard-preferences.js"></script>
+    <script src="js/dashboard-translations.js" defer></script>
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/dashboard-layout.css" />
     <link rel="stylesheet" href="css/dashboard-charts.css" />
+    <link rel="stylesheet" href="css/dashboard-preferences.css" />
   </head>
-  <body>
+  <body class="dashboard-home">
     <div class="app-shell">
-      <aside class="sidebar" aria-label="ម៉ឺនុយចម្បង">
-        <a class="brand" href="#dashboard" aria-label="MoEYS Dashboard">
+      <aside class="sidebar" id="dashboardMenu" aria-label="ម៉ឺនុយចម្បង" inert>
+        <a
+          class="brand"
+          href="#dashboard"
+          aria-label="ក្រសួងអប់រំ យុវជន និងកីឡា"
+        >
           <img
             class="brand-logo"
             height="50"
             src="./img/MoEYS_LOGO.png"
-            alt="MoEYS Logo"
+            alt=""
           />
-          <span class="brand-details"
-            ><span class="brand-name">MoEYS Dashboard</span
-            ><span class="brand-subtitle">ក្រសួងអប់រំ យុវជន និងកីឡា</span></span
+          <span class="brand-details brand-name"
+            >ក្រសួងអប់រំ យុវជន និងកីឡា</span
           >
         </a>
 
@@ -46,7 +52,7 @@
                 type="button"
                 data-module="overview"
               >
-                <i class="fa-solid fa-house"></i><span>ទិដ្ឋភាពសរុប</span>
+                <i class="fa-solid fa-house"></i><span>ទំព័រដើម</span>
               </button>
             </li>
             <li>
@@ -59,29 +65,46 @@
               >
             </li>
             <li>
-              <a class="nav-link" data-module="national" href="pages/national-plan.html">
+              <a
+                class="nav-link"
+                data-module="national"
+                href="pages/national-plan.html"
+              >
                 <i class="fa-solid fa-list-check"></i
                 ><span>២. ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍ជាតិ នីតិកាលទី៧</span>
               </a>
             </li>
             <li>
-              <a class="nav-link" data-module="education" href="pages/education-strategy.html">
+              <a
+                class="nav-link"
+                data-module="education"
+                href="pages/education-strategy.html"
+              >
                 <i class="fa-solid fa-chart-line"></i
                 ><span>៣. ផែនការយុទ្ធសាស្ត្រវិស័យអប់រំ ឆ្នាំ២០២៤–២០២៨</span>
               </a>
             </li>
             <li>
-              <a class="nav-link" data-module="agreement" href="pages/performance-agreement.html">
+              <a
+                class="nav-link"
+                data-module="agreement"
+                href="pages/performance-agreement.html"
+              >
                 <i class="fa-solid fa-handshake"></i
                 ><span>៤. កិច្ចព្រមព្រៀងសមិទ្ធកម្ម</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="pages/project-progress.html">
+                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                <span>៥. វឌ្ឍនភាពគម្រោងគាំទ្រវិស័យអប់រំ</span>
               </a>
             </li>
           </ul>
         </nav>
 
         <div class="sidebar-footer">
-          <i class="fa-solid fa-circle-check"></i
-          ><span>ទិន្នន័យគំរូ</span>
+          <i class="fa-solid fa-circle-check"></i><span>ទិន្នន័យគំរូ</span>
         </div>
       </aside>
       <div class="sidebar-backdrop" aria-hidden="true"></div>
@@ -92,6 +115,8 @@
             <button
               class="menu-toggle"
               id="menuToggle"
+              aria-expanded="false"
+              aria-controls="dashboardMenu"
               type="button"
               aria-label="បើក ឬបិទម៉ឺនុយ"
             >
@@ -99,26 +124,52 @@
             </button>
             <div>
               <p class="page-title">
-                ប្រព័ន្ធតាមដានរបាយការណ៍សមិទ្ធកម្មប្រចាំឆ្នាំ
+                ផ្ទាំងគ្រប់គ្រងទិន្នន័យសមិទ្ធកម្មវិស័យអប់រំ
               </p>
               <span class="page-kicker">ក្រសួងអប់រំ យុវជន និងកីឡា</span>
             </div>
           </div>
-          <div class="indicator-search" role="search" aria-label="ស្វែងរកសូចនាករ">
+          <div
+            class="indicator-search"
+            role="search"
+            aria-label="ស្វែងរកសូចនាករ"
+          >
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input id="indicatorSearch" type="search" aria-label="ស្វែងរកសូចនាករ" placeholder="ស្វែងរកសូចនាករ..." aria-controls="indicatorSearchPanel" autocomplete="off" />
-            <div class="indicator-search-panel" id="indicatorSearchPanel" hidden>
+            <input
+              id="indicatorSearch"
+              type="search"
+              aria-label="ស្វែងរកសូចនាករ"
+              placeholder="ស្វែងរកសូចនាករ..."
+              aria-controls="indicatorSearchPanel"
+              autocomplete="off"
+            />
+            <div
+              class="indicator-search-panel"
+              id="indicatorSearchPanel"
+              hidden
+            >
               <p id="indicatorSearchStatus" role="status"></p>
               <ul id="indicatorMatches" hidden></ul>
             </div>
           </div>
-          <button class="account-button" id="accountButton" type="button" aria-haspopup="dialog" aria-controls="accountDialog">
+          <button
+            class="account-button"
+            id="accountButton"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="accountDialog"
+          >
             <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
             ចូលគណនី
           </button>
         </header>
 
-        <dialog class="account-dialog" id="accountDialog" aria-labelledby="accountTitle" aria-describedby="accountStatus">
+        <dialog
+          class="account-dialog"
+          id="accountDialog"
+          aria-labelledby="accountTitle"
+          aria-describedby="accountStatus"
+        >
           <h2 id="accountTitle">ចូលគណនី</h2>
           <p id="accountStatus">មុខងារចូលគណនីកំពុងរៀបចំ។</p>
           <form method="dialog">
@@ -127,30 +178,15 @@
         </dialog>
 
         <section class="content">
-          <div class="hero">
-            <div>
-              <p class="hero-label">ទិន្នន័យគំរូ</p>
-              <h1 id="dashboardHeading">ទិដ្ឋភាពសមិទ្ធកម្មសរុប</h1>
-              <p id="dashboardDescription">
-                តាមដានវឌ្ឍនភាពនៃការអនុវត្តផែនការ ថវិកា
-                និងសូចនាករវិស័យអប់រំក្នុងកន្លែងតែមួយ។
-              </p>
-            </div>
-            <div class="filter-panel">
-              <i class="fa-solid fa-calendar-days"></i>
-              <div>
-                <label for="yearFilter">ជ្រើសរើសឆ្នាំរបាយការណ៍</label
-                ><select id="yearFilter" aria-label="ជ្រើសរើសឆ្នាំ">
-                  <option value="2025">ឆ្នាំ២០២៥</option>
-                  <option value="2024">ឆ្នាំ២០២៤</option>
-                  <option value="2023">ឆ្នាំ២០២៣</option>
-                </select>
-              </div>
+          <div class="hero home-hero">
+            <div class="home-hero-copy">
+              <img src="img/MoEYS_LOGO.png" height="52" alt="" />
+              <p>សូមស្វាគមន៍មកកាន់</p>
+              <h1>ផ្ទាំងគ្រប់គ្រងទិន្នន័យសមិទ្ធកម្មវិស័យអប់រំ</h1>
             </div>
           </div>
 
-          <section class="report-modules" aria-labelledby="modulesHeading">
-            <h2 id="modulesHeading">ផ្នែករបាយការណ៍</h2>
+          <nav class="report-modules" aria-label="ផ្នែករបាយការណ៍">
             <div class="module-switcher">
               <article class="module-card">
                 <a
@@ -159,143 +195,102 @@
                   data-module="pentagon"
                   style="--module-color: #1976dd; --module-bg: #eaf4ff"
                   ><i class="fa-solid fa-chart-pie"></i
-                  ><span>យុទ្ធសាស្ត្របញ្ចកោណ</span></a
+                  ><span>យុទ្ធសាស្ត្របញ្ចកោណ ដំណាក់កាលទី១</span></a
                 >
-                <a class="source-link" href="http://xn--i2ejlwblhr5bn7ca21aic1hviebd/" target="_blank" rel="noopener noreferrer" aria-label="យុទ្ធសាស្ត្របញ្ចកោណ · របាយការណ៍ដើម (ផ្ទាំងថ្មី)">របាយការណ៍ដើម <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a
+                  class="source-link"
+                  href="http://xn--i2ejlwblhr5bn7ca21aic1hviebd/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="យុទ្ធសាស្ត្របញ្ចកោណ · របាយការណ៍ដើម (ផ្ទាំងថ្មី)"
+                  >របាយការណ៍ដើម
+                  <i
+                    class="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i
+                ></a>
               </article>
               <article class="module-card">
                 <a
                   class="module-button"
                   data-module="national"
                   style="--module-color: #8253d4; --module-bg: #f2ebff"
-                 href="pages/national-plan.html">
+                  href="pages/national-plan.html"
+                >
                   <i class="fa-solid fa-list-check"></i
-                  ><span>ផែនការយុទ្ធសាស្ត្រជាតិ</span>
+                  ><span>ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍ជាតិ</span>
                 </a>
-                <a class="source-link" href="https://datastudio.google.com/reporting/8d355b90-36f9-4edb-a1a1-096dad04aba9/page/p_rf05hlne0d" target="_blank" rel="noopener noreferrer" aria-label="ផែនការយុទ្ធសាស្ត្រជាតិ · របាយការណ៍ដើម (ផ្ទាំងថ្មី)">របាយការណ៍ដើម <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a
+                  class="source-link"
+                  href="https://datastudio.google.com/reporting/8d355b90-36f9-4edb-a1a1-096dad04aba9/page/p_rf05hlne0d"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="ផែនការយុទ្ធសាស្ត្រជាតិ · របាយការណ៍ដើម (ផ្ទាំងថ្មី)"
+                  >របាយការណ៍ដើម
+                  <i
+                    class="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i
+                ></a>
               </article>
               <article class="module-card">
                 <a
                   class="module-button"
                   data-module="education"
                   style="--module-color: #159765; --module-bg: #e7f8ef"
-                 href="pages/education-strategy.html">
+                  href="pages/education-strategy.html"
+                >
                   <i class="fa-solid fa-graduation-cap"></i
-                  ><span>ផែនការវិស័យអប់រំ</span>
+                  ><span>ផែនការយុទ្ធសាស្ត្រវិស័យអប់រំ</span>
                 </a>
-                <a class="source-link" href="https://datastudio.google.com/reporting/8d355b90-36f9-4edb-a1a1-096dad04aba9/page/p_p8vuiixy0d" target="_blank" rel="noopener noreferrer" aria-label="ផែនការវិស័យអប់រំ · របាយការណ៍ដើម (ផ្ទាំងថ្មី)">របាយការណ៍ដើម <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a
+                  class="source-link"
+                  href="https://datastudio.google.com/reporting/8d355b90-36f9-4edb-a1a1-096dad04aba9/page/p_p8vuiixy0d"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="ផែនការវិស័យអប់រំ · របាយការណ៍ដើម (ផ្ទាំងថ្មី)"
+                  >របាយការណ៍ដើម
+                  <i
+                    class="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i
+                ></a>
               </article>
               <article class="module-card">
                 <a
                   class="module-button"
                   data-module="agreement"
                   style="--module-color: #dc8d00; --module-bg: #fff3db"
-                 href="pages/performance-agreement.html">
+                  href="pages/performance-agreement.html"
+                >
                   <i class="fa-solid fa-handshake"></i
-                  ><span>កិច្ចព្រមព្រៀងសមិទ្ធកម្ម</span>
+                  ><span>របាយការណ៍សមិទ្ធកម្ម</span>
                 </a>
-                <a class="source-link" href="https://datastudio.google.com/reporting/8d355b90-36f9-4edb-a1a1-096dad04aba9/page/p_8p81dd7y0d" target="_blank" rel="noopener noreferrer" aria-label="កិច្ចព្រមព្រៀងសមិទ្ធកម្ម · របាយការណ៍ដើម (ផ្ទាំងថ្មី)">របាយការណ៍ដើម <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a
+                  class="source-link"
+                  href="https://datastudio.google.com/reporting/8d355b90-36f9-4edb-a1a1-096dad04aba9/page/p_8p81dd7y0d"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="កិច្ចព្រមព្រៀងសមិទ្ធកម្ម · របាយការណ៍ដើម (ផ្ទាំងថ្មី)"
+                  >របាយការណ៍ដើម
+                  <i
+                    class="fa-solid fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i
+                ></a>
+              </article>
+              <article class="module-card">
+                <a
+                  class="module-button"
+                  href="pages/project-progress.html"
+                  style="--module-color: #087f94; --module-bg: #e4f6f8"
+                >
+                  <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                  <span>វឌ្ឍនភាពគម្រោងគាំទ្រវិស័យអប់រំ</span>
+                </a>
               </article>
             </div>
-          </section>
-
-          <section class="summary-grid" aria-label="សង្ខេបទិន្នន័យ">
-            <article class="metric-card budget">
-              <div class="metric-top">
-                <span class="metric-icon"
-                  ><i class="fa-solid fa-coins"></i></span
-                ><span class="metric-trend" id="budgetTrend"></span>
-              </div>
-              <p class="metric-label" id="budgetLabel"></p>
-              <p class="metric-number" id="budgetVal"></p>
-              <div class="metric-progress"><span id="budgetBar"></span></div>
-            </article>
-            <article class="metric-card program">
-              <div class="metric-top">
-                <span class="metric-icon"
-                  ><i class="fa-solid fa-bullseye"></i></span
-                ><span class="metric-trend" id="programTrend"></span>
-              </div>
-              <p class="metric-label" id="programLabel"></p>
-              <p class="metric-number" id="programVal"></p>
-              <div class="metric-progress"><span id="programBar"></span></div>
-            </article>
-            <article class="metric-card subprogram">
-              <div class="metric-top">
-                <span class="metric-icon"
-                  ><i class="fa-solid fa-list-check"></i></span
-                ><span class="metric-trend" id="subprogramTrend"></span>
-              </div>
-              <p class="metric-label" id="subprogramLabel"></p>
-              <p class="metric-number" id="subprogramVal"></p>
-              <div class="metric-progress">
-                <span id="subprogramBar"></span>
-              </div>
-            </article>
-          </section>
-
-          <p class="chart-source-note" id="dashboardChartSource"></p>
-          <section class="dashboard-grid">
-            <article class="panel chart-panel">
-              <header class="panel-header">
-                <div>
-                  <h2 class="panel-title" id="chartTitle"></h2>
-                  <p class="panel-caption">
-                    កម្រិតសម្រេចបាននៃផែនការក្នុងឆ្នាំ
-                    <span id="chartYear"></span>
-                  </p>
-                </div>
-                <span class="pill">គិតជាភាគរយ</span>
-              </header>
-              <div class="chart-wrap">
-                <div
-                  class="chart"
-                  id="quarterChart"
-                  aria-label="គំនូសតាងវឌ្ឍនភាពតាមត្រីមាស"
-                ></div>
-                <div class="chart-foot">
-                  <span><i class="legend-dot"></i>លទ្ធផលសម្រេចបាន</span
-                  ><span id="chartAverage"></span>
-                </div>
-              </div>
-            </article>
-
-            <article class="panel progress-panel">
-              <header class="panel-header">
-                <div>
-                  <h2 class="panel-title" id="statusTitle"></h2>
-                  <p class="panel-caption">ការវាយតម្លៃសរុប</p>
-                </div>
-                <span class="pill" id="statusYear"></span>
-              </header>
-              <div class="donut-area">
-                <div class="donut" id="donut">
-                  <div class="donut-text">
-                    <strong id="donutValue"></strong><span>សម្រេចបាន</span>
-                  </div>
-                </div>
-              </div>
-              <div class="status-list">
-                <div class="status-row">
-                  <span class="status-key"
-                    ><i style="--key-color: var(--green)"></i>សម្រេចបាន</span
-                  ><strong id="completeCount"></strong>
-                </div>
-                <div class="status-row">
-                  <span class="status-key"
-                    ><i style="--key-color: var(--amber)"></i>កំពុងអនុវត្ត</span
-                  ><strong id="progressCount"></strong>
-                </div>
-                <div class="status-row">
-                  <span class="status-key"
-                    ><i style="--key-color: var(--line)"></i>មិនទាន់ចាប់ផ្ដើម</span
-                  ><strong id="pendingCount"></strong>
-                </div>
-              </div>
-            </article>
-
-          </section>
-          <section class="dashboard-viz" id="extraCharts" aria-label="ក្រាហ្វបន្ថែម"></section>
+          </nav>
         </section>
         <footer class="footer">
           <strong>រក្សាសិទ្ធិ © ២០២៦ ក្រសួងអប់រំ យុវជន និងកីឡា</strong> ·
@@ -304,8 +299,7 @@
       </main>
     </div>
 
-    <script src="js/dashboard-charts.js"></script>
     <script src="js/dashboard.js"></script>
-    <script src="js/indicator-search.js"></script>
+    <script src="js/indicator-search.js" defer></script>
   </body>
 </html>

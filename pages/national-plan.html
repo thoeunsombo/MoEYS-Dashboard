@@ -16,13 +16,16 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
+    <script src="../js/dashboard-preferences.js"></script>
+    <script src="../js/dashboard-translations.js" defer></script>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/pentagon.css" />
     <link rel="stylesheet" href="../css/national-plan.css" />
     <link rel="stylesheet" href="../css/excel-export.css" />
     <link rel="stylesheet" href="../css/dashboard-charts.css" />
+    <link rel="stylesheet" href="../css/dashboard-preferences.css" />
   </head>
-  <body>
+  <body class="national-plan-page">
     <div class="report-shell">
       <aside
         class="report-sidebar"
@@ -34,12 +37,9 @@
             class="brand-log"
             height="50"
             src="../img/MoEYS_LOGO.png"
-            alt="MoEYS Logo"
+            alt=""
           />
-          <span
-            ><strong>MoEYS Dashboard</strong
-            ><small>ក្រសួងអប់រំ យុវជន និងកីឡា</small></span
-          >
+          <strong>ក្រសួងអប់រំ យុវជន និងកីឡា</strong>
         </a>
 
         <nav class="indicator-nav" aria-label="សូចនាករផែនការជាតិ">
@@ -66,9 +66,9 @@
             class="mobile-menu"
             id="mobileMenu" aria-expanded="false" aria-controls="reportSidebar"
             type="button"
-            aria-label="បើកម៉ឺនុយ"
+            aria-label="បើក ឬបិទម៉ឺនុយ"
           >
-            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
           </button>
           <div class="header-title">
             <strong>ផ្ទាំងគ្រប់គ្រងទិន្នន័យសមិទ្ធកម្មវិស័យអប់រំ</strong
@@ -96,8 +96,10 @@
               </select>
             </label>
           </div>
-          <nav class="national-toolbar" aria-label="តំណរបាយការណ៍"><a id="nationalOverview" href="national-plan.html" hidden><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> ទិដ្ឋភាពសរុប</a><a href="https://datastudio.google.com/reporting/8d355b90-36f9-4edb-a1a1-096dad04aba9/page/p_rf05hlne0d" target="_blank" rel="noopener noreferrer">ប្រភពទិន្នន័យ Google Data Studio <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><button class="excel-export" id="nationalExcel" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> ទាញយក Excel</button></nav>
-          <p class="chart-source-note" id="nationalChartSource"></p>
+          <div class="national-toolbar" id="nationalDetailActions" hidden>
+            <a id="nationalOverview" href="national-plan.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> ទិដ្ឋភាពសរុប</a>
+            <button class="excel-export" id="nationalExcel" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> ទាញយក Excel</button>
+          </div>
           <section id="nationalResults" aria-live="polite"></section>
           <section class="dashboard-viz" id="extraCharts" aria-label="ក្រាហ្វបន្ថែម"></section>
         </section>

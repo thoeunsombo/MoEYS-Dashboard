@@ -1,0 +1,165 @@
+.dashboard-preferences {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.mobile-year-trigger { display: none; }
+.mobile-year-dialog {
+  width: min(360px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 16px 60px #0004;
+  overflow-y: auto;
+}
+.mobile-year-dialog::backdrop { background: rgb(15 30 50 / 45%); }
+.mobile-year-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.mobile-year-header h2 { margin: 0; font-size: 18px; }
+.mobile-year-header button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 24px;
+  cursor: pointer;
+}
+.mobile-year-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mobile-year-options button {
+  min-height: 52px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.mobile-year-options button:is(:hover, [aria-pressed="true"]) { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+@media (max-width: 680px) {
+  .responsive-year-select { display: none; }
+  .year-select { min-width: 0; max-width: 100%; }
+  .mobile-year-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: start;
+    cursor: pointer;
+  }
+  .mobile-year-trigger::after { content: "⌄"; font-size: 18px; }
+}
+
+.report-header .dashboard-preferences { margin-inline-start: auto; }
+.report-header .header-user { margin-inline: 12px 0; }
+.report-header .mobile-menu { flex: none; }
+
+.dashboard-preferences button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--navy);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dashboard-preferences button:hover,
+.dashboard-preferences button[aria-pressed="true"] { background: var(--blue-soft); color: var(--blue); }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --navy: #edf5ff;
+  --ink: #e4edf9;
+  --muted: #a9bdd5;
+  --line: #31445d;
+  --surface: #19293c;
+  --page: #0f1b2b;
+  --blue: #8dbbff;
+  --blue-soft: #223a57;
+  --sidebar-bg: linear-gradient(165deg, #17273a, #101c2d);
+  --sidebar-active: #253f61;
+  --sidebar-active-text: #d7e8ff;
+  --sidebar-text: #bed0e7;
+  --hero-bg: linear-gradient(110deg, #1d3454, #203b51 58%, #17433f);
+  --hero-text: #c1d4e9;
+  --hero-accent: #7ee4d0;
+  --hero-pattern: #9dd7ff22;
+  --shadow: 0 5px 18px #0003;
+  --teal: #6bd5ea;
+  --teal-soft: #1a4050;
+  --green: #6ddfa5;
+  --green-soft: #1d3e37;
+  --amber: #ffce83;
+  --amber-soft: #453725;
+  --red: #ff9ca6;
+}
+
+[data-theme="dark"] :is(.topbar, .report-header, .footer, .report-footer,
+    .menu-toggle, .mobile-menu, .year-select, .score-card, .performance-card,
+    .enrollment-kpi, .province-panel, .map-tooltip, .ranking-row) {
+  background: var(--surface);
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(.panel-header, .province-panel-header, .performance-card > header,
+    .detail-panel > header, .ranking-head, .province-map, .ranking-row:hover,
+    .ranking-row.active, .pill, .rank-badge, .module-button.active) {
+  background: var(--blue-soft);
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(.year-status, .green-tint, .progress-note) { background: var(--green-soft); }
+[data-theme="dark"] :is(.status-row, .score-card h2, .score-delta .neutral, .bar-wrap small,
+    .footer, .footer strong, .report-footer, .ranking-row, .map-tooltip, .ranking-head,
+    .map-legend, .province-panel small) { color: var(--muted); }
+[data-theme="dark"] :is(.metric-progress, .outcome-progress, .province-status-ring) { background-color: var(--line); }
+[data-theme="dark"] .donut::before { background: var(--surface); box-shadow: none; }
+[data-theme="dark"] .indicator-search input::placeholder { color: var(--muted); }
+[data-theme="dark"] .chart {
+  border-color: var(--line);
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%);
+}
+[data-theme="dark"] :is(.account-button, .menu-toggle:hover, .excel-export) { background: #245eb5; color: #fff; }
+[data-theme="dark"] :is(.account-button:hover, .excel-export:hover) { background: #1c4f9e; }
+[data-theme="dark"] .metric-icon { background: var(--card-wash); color: var(--card-color); }
+[data-theme="dark"] .score-card:nth-child(2) { --score-color: #bfadff; --score-wash: #352d53; }
+[data-theme="dark"] .national-card { --tint: var(--blue-soft) !important; --accent: var(--blue) !important; }
+[data-theme="dark"] .province-map #cambodiaMap text { fill: var(--ink); }
+
+@media (max-width: 680px) {
+  .dashboard-topbar .topbar-left { grid-column: 1; grid-row: 1; }
+  .dashboard-topbar .dashboard-preferences { grid-column: 2; grid-row: 1; justify-self: end; }
+  .dashboard-topbar .indicator-search { grid-column: 1; grid-row: 2; }
+  .dashboard-topbar #accountButton { grid-column: 2; grid-row: 2; }
+}
+
+@media (max-width: 580px) {
+  .report-header .header-user { display: none; }
+  .report-header .header-title { margin-inline-end: 8px; }
+}

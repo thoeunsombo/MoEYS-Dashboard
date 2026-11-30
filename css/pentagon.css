@@ -58,16 +58,8 @@ button {
 }
 .report-brand strong {
   display: block;
-  font-size: 19px;
-  line-height: 1.1;
-}
-.report-brand small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.11em;
+  font-size: 16px;
+  line-height: 1.5;
 }
 .indicator-nav {
   display: grid;

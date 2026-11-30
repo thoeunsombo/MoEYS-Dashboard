@@ -16,14 +16,17 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
+    <script src="../js/dashboard-preferences.js"></script>
+    <script src="../js/dashboard-translations.js" defer></script>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/pentagon.css" />
     <link rel="stylesheet" href="../css/national-plan.css" />
     <link rel="stylesheet" href="../css/excel-export.css" />
     <link rel="stylesheet" href="../css/education-strategy.css" />
     <link rel="stylesheet" href="../css/dashboard-charts.css" />
+    <link rel="stylesheet" href="../css/dashboard-preferences.css" />
   </head>
-  <body>
+  <body class="national-plan-page education-plan-page">
     <div class="report-shell">
       <aside
         class="report-sidebar"
@@ -35,12 +38,9 @@
             class="brand-log"
             height="50"
             src="../img/MoEYS_LOGO.png"
-            alt="MoEYS Logo"
+            alt=""
           />
-          <span
-            ><strong>MoEYS Dashboard</strong
-            ><small>ក្រសួងអប់រំ យុវជន និងកីឡា</small></span
-          >
+          <strong>ក្រសួងអប់រំ យុវជន និងកីឡា</strong>
         </a>
 
         <nav class="indicator-nav" aria-label="កម្មវិធីផែនការវិស័យអប់រំ">
@@ -79,10 +79,10 @@
               <h1 id="nationalTitle">ផែនការយុទ្ធសាស្ត្រវិស័យអប់រំ ឆ្នាំ២០២៤–២០២៨</h1>
               <p>សូចនាករគន្លឹះតាមកម្មវិធីទាំង ៥</p>
             </div>
-            <label class="year-select" for="strategyYear">
+            <label class="year-select" for="nationalYear">
               <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
               <span>ឆ្នាំរបាយការណ៍</span>
-              <select id="strategyYear">
+              <select id="nationalYear">
                 <option value="2024">ឆ្នាំ២០២៤</option>
                 <option value="2025" selected>ឆ្នាំ២០២៥</option>
                 <option value="2026">ឆ្នាំ២០២៦</option>
@@ -91,20 +91,11 @@
               </select>
             </label>
           </div>
-          <div class="national-toolbar">
-            <a id="strategySource" href="https://datastudio.google.com/reporting/8d355b90-36f9-4edb-a1a1-096dad04aba9/page/p_p8vuiixy0d" target="_blank" rel="noopener noreferrer">ប្រភពទិន្នន័យ Google Data Studio ↗</a>
-            <label class="strategy-chart-control">
-              ប្រភេទក្រាហ្វ
-              <select id="strategyChartType">
-                <option value="bar">ក្រាហ្វសសរ</option>
-                <option value="line">ក្រាហ្វបន្ទាត់</option>
-              </select>
-            </label>
-            <button class="excel-export" id="strategyExcel" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> ទាញយក Excel</button>
+          <div class="national-toolbar" id="nationalDetailActions" hidden>
+            <a id="nationalOverview" href="education-strategy.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> ទិដ្ឋភាពសរុប</a>
+            <button class="excel-export" id="nationalExcel" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> ទាញយក Excel</button>
           </div>
-          <p id="strategyStatus" role="status"></p>
-          <p class="chart-source-note" id="strategyChartSource"></p>
-          <div id="strategyResults"></div>
+          <section id="nationalResults" aria-live="polite"></section>
           <section class="dashboard-viz" id="extraCharts" aria-label="ក្រាហ្វបន្ថែម"></section>
         </section>
         <footer class="report-footer">
@@ -115,6 +106,9 @@
     <script src="../js/excel-export.js"></script>
     <script src="../js/dashboard-charts.js"></script>
     <script src="../js/education-strategy-data.js"></script>
-    <script src="../js/education-strategy.js"></script>
+    <script src="../js/education-subprograms-data.js"></script>
+    <script src="../js/education-plan-config.js"></script>
+    <script src="../js/education-subprograms.js"></script>
+    <script src="../js/national-plan.js"></script>
   </body>
 </html>

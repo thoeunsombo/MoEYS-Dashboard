@@ -121,3 +121,61 @@
 }
 .strategy-chart-year { display: inline-block; padding-top: 5px; }
 .is-current .strategy-chart-year { color: var(--blue); font-weight: 700; }
+
+/* The strategy assessment shares the national plan's layout and theme tokens. */
+.education-plan-page .strategy-program-label {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 400;
+}
+
+.education-plan-page .year-select[hidden] { display: none; }
+.strategy-nav-group { margin-block: 5px; }
+.strategy-nav-group > summary { padding: 12px; color: var(--navy); font-weight: 600; cursor: pointer; border-radius: 10px; }
+.strategy-nav-group[open] > summary { background: var(--blue-soft); }
+.strategy-nav-group .indicator-link { margin-inline-start: 12px; }
+.strategy-subprogram-link { display: grid; gap: 3px; }
+.strategy-subprogram-link small { color: var(--muted); font-size: .8rem; line-height: 1.6; }
+.strategy-nav-group .strategy-human-resources { margin: 8px 8px 8px 18px; padding-inline-start: 8px; border-inline-start: 2px solid var(--line); }
+.strategy-nav-group .strategy-human-resources > summary { padding: 8px 4px; color: var(--muted); font-size: .85rem; cursor: pointer; }
+.strategy-subprogram-directory { margin-bottom: 22px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.strategy-subprogram-directory h2 { margin: 0; font-size: 1.35rem; color: var(--navy); }
+.strategy-subprogram-directory header p { margin: 6px 0 18px; color: var(--muted); line-height: 1.7; }
+.strategy-program-directory { border-top: 1px solid var(--line); }
+.strategy-program-directory > summary { padding: 15px 4px; color: var(--navy); cursor: pointer; font-size: 1.05rem; font-weight: 600; }
+.strategy-subprogram-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 12px; padding-bottom: 18px; }
+.strategy-subprogram-card { display: grid; align-content: start; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); text-decoration: none; color: var(--ink); }
+.strategy-subprogram-card:hover, .strategy-subprogram-card:focus-visible { background: var(--blue-soft); border-color: var(--blue); }
+.strategy-subprogram-code { color: var(--blue); font-size: .85rem; font-weight: 600; }
+.strategy-subprogram-card strong { font-size: 1rem; line-height: 1.8; }
+.strategy-subprogram-more { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--blue); font-size: .85rem; }
+.strategy-subprogram-grid > .strategy-human-resources { grid-column: 1 / -1; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.strategy-subprogram-grid > .strategy-human-resources > summary { color: var(--navy); font-weight: 600; line-height: 1.7; cursor: pointer; }
+.strategy-subprogram-grid > .strategy-human-resources > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 12px; padding-top: 14px; }
+.strategy-subprogram-detail { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.strategy-source-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding: 24px; }
+.strategy-source-header > div { flex: 1 1 300px; }
+.strategy-source-header p { margin: 0 0 6px; color: var(--blue); font-size: .9rem; }
+.strategy-source-header h2 { margin: 0; color: var(--navy); font-size: 1.35rem; line-height: 1.8; }
+.strategy-source-button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 16px; border-radius: 10px; background: var(--blue); color: #fff; text-decoration: none; line-height: 1.6; }
+.strategy-subprogram-detail .national-verification-note { margin: 0 24px 20px; }
+.strategy-catalogue-heading { display: flex; align-items: center; gap: 10px; padding: 0 24px 14px; }
+.strategy-catalogue-heading h3 { margin: 0; font-size: 1.1rem; color: var(--navy); }
+.strategy-catalogue-heading span { padding: 3px 10px; border-radius: 20px; color: var(--blue); background: var(--blue-soft); }
+.strategy-catalogue-table { max-height: 650px; overflow: auto; }
+.strategy-catalogue-table table { width: 100%; border-collapse: separate; border-spacing: 0; line-height: 1.9; }
+.strategy-catalogue-table :is(th, td) { padding: 16px 22px; text-align: start; border-bottom: 1px solid var(--line); }
+.strategy-catalogue-table thead th { position: sticky; top: 0; background: var(--blue-soft); color: var(--navy); font-size: .9rem; }
+.strategy-catalogue-table tbody th { font-weight: 500; }
+.strategy-catalogue-table tbody td { width: 58px; color: var(--muted); }
+.strategy-catalogue-table tbody tr:nth-child(even) { background: var(--page); }
+.strategy-catalogue-table tbody tr:hover { background: var(--blue-soft); }
+@media (max-width: 580px) {
+  .strategy-subprogram-directory { padding: 16px; }
+  .strategy-source-header { padding: 18px; }
+  .strategy-source-header h2 { font-size: 1.2rem; }
+  .strategy-subprogram-detail .national-verification-note { margin-inline: 18px; }
+  .strategy-catalogue-table :is(th, td) { padding: 12px; overflow-wrap: anywhere; }
+}
