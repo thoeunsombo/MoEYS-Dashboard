@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1090" viewBox="0 0 1520 1090" role="img" aria-labelledby="t d">
+<title id="t">MoEYS — ប្លង់ទំនាក់ទំនងទិន្នន័យ</title>
+<desc id="d">Overview of 14 reporting tables. Arrows point from parent to dependent records. Selected fields only.</desc>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#627991"/></marker></defs>
+<style>text{font-family:'Khmer UI','Noto Sans Khmer',Arial,sans-serif;fill:#183454}.code{font:15px Consolas,monospace;fill:#38516c}.key{font:700 20px Arial,sans-serif;fill:white}.link{fill:none;stroke:#627991;stroke-width:2;stroke-linejoin:round;marker-end:url(#tip)}</style>
+<rect width="1520" height="1090" fill="#f5f8fc"/>
+<text x="40" y="55" font-weight="bold" font-size="30">ប្លង់ទំនាក់ទំនងទិន្នន័យរបាយការណ៍សមិទ្ធកម្ម</text>
+<text x="40" y="91" font-size="18">ព្រួញបង្ហាញពីតារាងមេទៅតារាងដែលយោងវា។ បន្ទាត់ដាច់បង្ហាញទំនាក់ទំនងតាមកម្រិតដែលបានកំណត់។</text>
+<text x="1480" y="55" text-anchor="end" font-size="22" font-weight="bold">MoEYS   /   ESP 2024–2028</text>
+<path class="link" d="M280 208H338"/>
+<path class="link" d="M580 208H638"/>
+<path class="link" d="M880 208H938"/>
+<path class="link" d="M1180 208H1238"/>
+<path class="link" d="M160 288V386"/>
+<path class="link" d="M280 468H638"/>
+<path class="link" d="M1360 288V341H805V386"/>
+<path class="link" d="M880 468H1238"/>
+<path class="link" d="M760 668V550"/>
+<path class="link" d="M280 748H338"/>
+<path class="link" d="M640 748H582"/>
+<path class="link" d="M835 548V607H1060V666"/>
+<path class="link" d="M1180 748H1238"/>
+<path class="link" d="M1060 828V890"/>
+<path class="link" d="M460 288V442Q474 468 460 489V666"/>
+<path class="link" stroke-dasharray="6 5" d="M520 128V110H1300V126"/>
+<path class="link" stroke-dasharray="6 5" d="M760 288V313H1300V290"/>
+<path class="link" d="M880 790H906V855H760V830"/>
+<text x="40" y="941" font-weight="bold" font-size="21">ការផ្ដល់សិទ្ធិ និងការប្រគល់សូចនាករ</text>
+<text x="40" y="982" font-size="18">គណនីត្រូវមានសិទ្ធិ ហើយអង្គភាពត្រូវបានប្រគល់សូចនាករសម្រាប់ឆ្នាំនោះ ទើបអាចបញ្ចូលបាន។</text>
+<text x="40" y="1022" class="code">* year = reporting_year     scope = include_descendants, subprogram_id, component_id</text>
+<text x="40" y="1055" class="code">Selected fields and links only. Full schema in database/001_reporting.sql</text>
+<g transform="translate(40 128)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#215ab0" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">frameworks</text>
+<text x="15" y="80" font-size="19" font-weight="bold">ផែនការ</text>
+<text x="15" y="112" class="code">id</text>
+<text x="15" y="138" class="code">start_year, end_year</text></g>
+<g transform="translate(340 128)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#215ab0" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">programs</text>
+<text x="15" y="80" font-size="19" font-weight="bold">កម្មវិធី</text>
+<text x="15" y="112" class="code">id, framework_id</text>
+<text x="15" y="138" class="code">code, name_km</text></g>
+<g transform="translate(640 128)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#215ab0" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">subprograms</text>
+<text x="15" y="80" font-size="19" font-weight="bold">អនុកម្មវិធី</text>
+<text x="15" y="112" class="code">id, program_id</text>
+<text x="15" y="138" class="code">code, name_km</text></g>
+<g transform="translate(940 128)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#215ab0" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">components</text>
+<text x="15" y="80" font-size="19" font-weight="bold">ផ្នែករង</text>
+<text x="15" y="112" class="code">id, subprogram_id</text>
+<text x="15" y="138" class="code">code, name_km</text></g>
+<g transform="translate(1240 128)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#215ab0" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">indicators</text>
+<text x="15" y="80" font-size="19" font-weight="bold">សូចនាករ</text>
+<text x="15" y="112" class="code">id, program_id, unit</text>
+<text x="15" y="138" class="code">verification_status</text></g>
+<g transform="translate(40 388)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#215ab0" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">reporting_periods</text>
+<text x="15" y="80" font-size="19" font-weight="bold">វគ្គរបាយការណ៍</text>
+<text x="15" y="112" class="code">framework_id, year*</text>
+<text x="15" y="138" class="code">open_for_entry</text></g>
+<g transform="translate(640 388)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#087668" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">assignments</text>
+<text x="15" y="80" font-size="19" font-weight="bold">ការប្រគល់សូចនាករ</text>
+<text x="15" y="112" class="code">id, indicator_id, year*</text>
+<text x="15" y="138" class="code">organization_id, active</text></g>
+<g transform="translate(1240 388)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#087668" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">targets</text>
+<text x="15" y="80" font-size="19" font-weight="bold">គោលដៅ</text>
+<text x="15" y="112" class="code">id, assignment_id</text>
+<text x="15" y="138" class="code">dimensions, value</text></g>
+<g transform="translate(40 668)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#6749a6" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">users</text>
+<text x="15" y="80" font-size="19" font-weight="bold">អ្នកប្រើប្រាស់</text>
+<text x="15" y="112" class="code">id, identity_provider</text>
+<text x="15" y="138" class="code">subject_id, active</text></g>
+<g transform="translate(340 668)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#6749a6" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">user_grants</text>
+<text x="15" y="80" font-size="19" font-weight="bold">ការផ្ដល់សិទ្ធិ</text>
+<text x="15" y="112" class="code">user_id, role, program_id</text>
+<text x="15" y="138" class="code">organization_id, scope*</text></g>
+<g transform="translate(640 668)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#6749a6" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">organizations</text>
+<text x="15" y="80" font-size="19" font-weight="bold">អង្គភាព</text>
+<text x="15" y="112" class="code">id, parent_id</text>
+<text x="15" y="138" class="code">org_type, active</text></g>
+<g transform="translate(940 668)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#087668" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">observations</text>
+<text x="15" y="80" font-size="19" font-weight="bold">លទ្ធផលជាក់ស្ដែង</text>
+<text x="15" y="112" class="code">id, assignment_id</text>
+<text x="15" y="138" class="code">status, revision, value</text></g>
+<g transform="translate(1240 668)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#087668" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">evidence</text>
+<text x="15" y="80" font-size="19" font-weight="bold">ឯកសារភស្តុតាង</text>
+<text x="15" y="112" class="code">id, observation_id</text>
+<text x="15" y="138" class="code">storage_key, uploaded_by</text></g>
+<g transform="translate(940 892)">
+<rect width="240" height="160" rx="12" fill="white" stroke="#ced9e8"/>
+<path fill="#087668" d="M0 12Q0 0 12 0H228Q240 0 240 12V45H0Z"/>
+<text x="15" y="30" class="key">audit_events</text>
+<text x="15" y="80" font-size="19" font-weight="bold">ប្រវត្តិកែប្រែ</text>
+<text x="15" y="112" class="code">observation_id, revision</text>
+<text x="15" y="138" class="code">actor_id, happened_at</text></g>
+</svg>

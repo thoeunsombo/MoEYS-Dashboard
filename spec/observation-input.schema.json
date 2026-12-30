@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Education annual observation input",
+  "description": "Future API input only. Server-owned roles, ownership, status and audit fields are excluded. Catalogue-dependent checks run on the backend.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["indicatorId", "organizationId", "reportingYear", "dimensions", "value"],
+  "properties": {
+    "indicatorId": {"type": "string", "minLength": 1},
+    "organizationId": {"type": "string", "minLength": 1},
+    "reportingYear": {"type": "integer", "minimum": 2024, "maximum": 2028},
+    "dimensions": {"type": "object", "additionalProperties": {"type": "string"}},
+    "value": {"type": ["number", "boolean", "null"]},
+    "missingReason": {"enum": ["not_reported", "not_available", "not_applicable", null]},
+    "notes": {"type": "string", "maxLength": 10000},
+    "evidenceIds": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "revision": {"type": "integer", "minimum": 1}
+  },
+  "allOf": [{
+    "if": {"properties": {"value": {"type": "null"}}},
+    "then": {"required": ["missingReason"], "properties": {"missingReason": {"enum": ["not_reported", "not_available", "not_applicable"]}}},
+    "else": {"properties": {"missingReason": {"type": "null"}}}
+  }]
+}

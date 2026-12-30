@@ -149,6 +149,40 @@
       });
     }
     const header = document.querySelector('.dashboard-topbar, .report-header');
+    if (!document.body.classList.contains('account-page')) {
+      const button = document.getElementById('accountButton') || document.createElement('button');
+      if (!button.isConnected) {
+        button.type = 'button';
+        button.className = 'report-account';
+        header.append(button);
+      }
+      button.id = 'accountButton';
+      const local = ['localhost', '127.0.0.1'].includes(location.hostname) || location.protocol === 'file:';
+      const origin = local ? 'http://127.0.0.1:3100' : location.origin;
+      button.onclick = () => location.assign(origin + '/pages/account.html');
+      function accountLabel(signedIn) {
+        const icon = document.createElementNS('http://www.w3.org/2000/svg','svg');
+        icon.setAttribute('viewBox','0 0 24 24');
+        icon.setAttribute('width','18');
+        icon.setAttribute('height','18');
+        icon.setAttribute('fill','none');
+        icon.setAttribute('stroke','currentColor');
+        icon.setAttribute('stroke-width','2');
+        icon.innerHTML = signedIn
+          ? '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 5 0 0 1 16 0v2"/>'
+          : '<path d="M13 3h8v18h-8M3 12h12M9 6l6 6-6 6"/>';
+        icon.setAttribute('aria-hidden', 'true');
+        const label = document.createElement('span');
+        label.textContent = signedIn ? 'គណនីរបស់ខ្ញុំ' : 'ចូលគណនី';
+        button.replaceChildren(icon, label);
+        button.setAttribute('aria-label', label.textContent);
+      }
+      accountLabel(false);
+      if (location.origin === origin) window.addEventListener('pageshow', async () => {
+        try { accountLabel((await fetch('/api/me', {cache:'no-store'})).ok); }
+        catch { accountLabel(false); }
+      });
+    }
     const controls = document.createElement('div');
     controls.className = 'dashboard-preferences';
     controls.innerHTML = `

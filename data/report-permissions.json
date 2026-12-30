@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "roles": {
+    "viewer": [
+      "read"
+    ],
+    "data_entry": [
+      "read",
+      "create",
+      "edit",
+      "submit"
+    ],
+    "reviewer": [
+      "read",
+      "review",
+      "return"
+    ],
+    "approver": [
+      "read",
+      "approve",
+      "return"
+    ],
+    "administrator": [
+      "manage_users",
+      "manage_structure",
+      "manage_targets"
+    ]
+  },
+  "transitions": {
+    "submit": {
+      "draft": "submitted",
+      "returned": "submitted"
+    },
+    "review": {
+      "submitted": "reviewed"
+    },
+    "approve": {
+      "reviewed": "approved"
+    },
+    "return": {
+      "submitted": "returned",
+      "reviewed": "returned"
+    }
+  }
+}

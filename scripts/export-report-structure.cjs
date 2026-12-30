@@ -1,0 +1,16 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { build } = require('../js/education-structure.js');
+const { roles, transitions } = require('../lib/report-access.cjs');
+const root = path.resolve(__dirname, '..');
+const context = vm.createContext({});
+const files = ['education-strategy-data.js', 'education-subprograms-data.js', 'education-plan-config.js'];
+vm.runInContext(files.map(file => fs.readFileSync(path.join(root, 'js', file), 'utf8')).join('\n'), context);
+const source = vm.runInContext('({ pages: educationSubprograms, indicators: educationPlanConfig.indicators })', context);
+const model = build(source.pages, source.indicators);
+fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+fs.writeFileSync(path.join(root, 'data', 'education-structure.json'), JSON.stringify(model, null, 2) + '\n');
+fs.writeFileSync(path.join(root, 'data', 'report-permissions.json'), JSON.stringify({ schemaVersion: 1, roles, transitions }, null, 2) + '\n');
+console.log(`Exported ${model.programs.length} programs, ${model.subprograms.length} subprograms, ${model.components.length} components and ${model.indicators.length} catalogue entries. No result or target values exported.`);

@@ -1,9 +1,6 @@
 // Convert western digits into Khmer digits for display.
 const khmerDigits = (value) => String(value).replace(/\d/g, (digit) => '០១២៣៤៥៦៧៨៩'[digit]);
 
-document.getElementById('accountButton').addEventListener('click', () => {
-  document.getElementById('accountDialog').showModal();
-});
 const menuToggle = document.getElementById('menuToggle');
 const dashboardMenu = document.getElementById('dashboardMenu');
 

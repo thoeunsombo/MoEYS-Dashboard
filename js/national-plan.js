@@ -325,7 +325,7 @@ function renderNationalPlan() {
     return;
   }
 
-  results.innerHTML = (reportConfig?.renderSubprogramDirectory?.(year, chosenProgram) ?? '') + renderOverview(year, index);
+  results.innerHTML = renderOverview(year, index);
   results.querySelector('.national-assessment-actions').append(excelButton);
 }
 
